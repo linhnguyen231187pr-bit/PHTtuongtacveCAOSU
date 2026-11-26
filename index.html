@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phiếu Học Tập Tương Tác: Khám Phá Thế Giới Cao Su - Hóa Học 12</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 50%, #d1fae5 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --primary-pink: #ec4899;
+    --soft-pink: #fbcfe8;
+    --primary-blue: #0284c7;
+    --soft-blue: #bae6fd;
+    --primary-purple: #7c3aed;
+    --soft-purple: #ddd6fe;
+    --primary-teal: #0d9488;
+    --soft-teal: #ccfbf1;
+    --accent-yellow: #f59e0b;
+    --soft-yellow: #fef3c7;
+    --success-green: #10b981;
+    --soft-green: #d1fae5;
+    --danger-red: #ef4444;
+    --soft-red: #fee2e2;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-radius: 20px;
+    --shadow-soft: 0 10px 25px -5px rgba(13, 148, 136, 0.12), 0 8px 10px -6px rgba(236, 72, 153, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding: 20px 15px 60px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .font-baloo {
+    font-family: 'Baloo 2', cursive;
+  }
+
+  sub {
+    font-size: 0.75em;
+    line-height: 0;
+    position: relative;
+    vertical-align: sub;
+    bottom: -0.15em;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  /* Header Banner */
+  .header-card {
+    background: linear-gradient(120deg, #0d9488 0%, #3b82f6 52%, #ec4899 100%);
+    border-radius: 26px;
+    padding: 28px 32px;
+    color: #ffffff;
+    box-shadow: 0 15px 30px rgba(13, 148, 136, 0.28);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.65);
+  }
+
+  .header-card::before {
+    content: "🛞";
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 4.5rem;
+    opacity: 0.22;
+    transform: rotate(-10deg);
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .header-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    margin-bottom: 6px;
+  }
+
+  .header-sub {
+    font-size: 1.05rem;
+    opacity: 0.96;
+    font-weight: 600;
+  }
+
+  .header-actions {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+  }
+
+  .btn-icon {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    color: #fff;
+    border-radius: 12px;
+    padding: 7px 13px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-icon:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Student Info Bar */
+  .student-bar {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid #99f6e4;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .student-bar {
+      grid-template-columns: 1fr;
+    }
+    .header-actions {
+      position: static;
+      margin-top: 14px;
+    }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .input-group label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary-teal);
+    text-transform: uppercase;
+  }
+
+  .input-group input, .input-group select {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+    background: #f8fafc;
+  }
+
+  .input-group input:focus, .input-group select:focus {
+    border-color: var(--primary-teal);
+    background: #fff;
+  }
+
+  .timer-pill {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
+    min-width: 115px;
+  }
+
+  /* Section Card */
+  .section-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid #bae6fd;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #cbd5e1;
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary-teal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .points-badge {
+    background: #ccfbf1;
+    color: #0f766e;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 1.5px solid #5eead4;
+  }
+
+  .question-block {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    background: #fdfcff;
+    border-radius: 18px;
+    border: 1.5px solid #e2e8f0;
+  }
+
+  .question-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .q-title {
+    font-weight: 800;
+    font-size: 1.08rem;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .q-num {
+    background: var(--primary-pink);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Câu 1: Fill in the blank */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f0fdfa;
+    border: 2px dashed #5eead4;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
+  .word-bank-label {
+    font-weight: 800;
+    color: var(--primary-teal);
+    font-size: 0.92rem;
+    margin-right: 4px;
+  }
+
+  .word-chip {
+    background: #ffffff;
+    border: 2px solid #14b8a6;
+    color: #0f766e;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s ease;
+    box-shadow: 0 2px 5px rgba(13, 148, 136, 0.1);
+  }
+
+  .word-chip:hover:not(.used) {
+    background: #ccfbf1;
+    transform: translateY(-2px);
+  }
+
+  .word-chip.used {
+    opacity: 0.4;
+    text-decoration: line-through;
+    cursor: default;
+  }
+
+  .cloze-box {
+    background: #fff1f2;
+    border-left: 5px solid var(--primary-pink);
+    padding: 18px 20px;
+    border-radius: 14px;
+    font-size: 1.06rem;
+    line-height: 2.1;
+  }
+
+  .blank-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 165px;
+    height: 34px;
+    padding: 0 12px;
+    margin: 0 4px;
+    background: #ffffff;
+    border: 2px dashed #f472b6;
+    border-radius: 10px;
+    font-weight: 800;
+    color: var(--primary-pink);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s;
+  }
+
+  .blank-slot.filled {
+    border-style: solid;
+    background: #fce7f3;
+  }
+
+  .blank-slot.correct {
+    background: var(--soft-green);
+    border-color: var(--success-green);
+    color: #065f46;
+  }
+
+  .blank-slot.wrong {
+    background: var(--soft-red);
+    border-color: var(--danger-red);
+    color: #991b1b;
+  }
+
+  /* Câu 2: True / False */
+  .tf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .tf-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .tf-text {
+    font-size: 0.98rem;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tf-btn {
+    padding: 7px 18px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-btn.active-true {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: white;
+  }
+
+  .tf-btn.active-false {
+    background: #ec4899;
+    border-color: #ec4899;
+    color: white;
+  }
+
+  .tf-item.correct {
+    background: var(--soft-green);
+    border-color: var(--success-green);
+  }
+
+  .tf-item.wrong {
+    background: var(--soft-red);
+    border-color: var(--danger-red);
+  }
+
+  /* Câu 3: 3-Column Matching */
+  .match-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  .match-table th {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 12px 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .match-table th:first-child { border-radius: 12px 0 0 12px; }
+  .match-table th:last-child { border-radius: 0 12px 12px 0; }
+
+  .match-row td {
+    background: #ffffff;
+    padding: 12px 14px;
+    border-top: 1.5px solid #e2e8f0;
+    border-bottom: 1.5px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  .match-row td:first-child {
+    border-left: 1.5px solid #e2e8f0;
+    border-radius: 12px 0 0 12px;
+    font-weight: 800;
+    color: #1e293b;
+    width: 22%;
+  }
+
+  .match-row td:nth-child(2) {
+    width: 44%;
+  }
+
+  .match-row td:last-child {
+    border-right: 1.5px solid #e2e8f0;
+    border-radius: 0 12px 12px 0;
+    width: 34%;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    background: #f8fafc;
+    cursor: pointer;
+  }
+
+  .match-select:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+  }
+
+  .match-select.correct {
+    background: var(--soft-green);
+    border-color: var(--success-green);
+    color: #065f46;
+  }
+
+  .match-select.wrong {
+    background: var(--soft-red);
+    border-color: var(--danger-red);
+    color: #991b1b;
+  }
+
+  /* Câu 4: 2-Bucket Categorization */
+  .rubber-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #f0f9ff;
+    border: 2px dashed #38bdf8;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    min-height: 62px;
+  }
+
+  .rubber-tag {
+    background: linear-gradient(135deg, #ffffff, #e0f2fe);
+    border: 2px solid #0284c7;
+    color: #0369a1;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.93rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .rubber-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+  }
+
+  .rubber-tag.selected {
+    background: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px #bae6fd;
+  }
+
+  .buckets-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .buckets-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bucket {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .bucket:hover {
+    border-color: #0284c7;
+    background: #f8fafc;
+  }
+
+  .bucket-header {
+    font-weight: 800;
+    font-size: 0.98rem;
+    padding: 9px 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .b-nat .bucket-header { background: #dcfce7; color: #166534; }
+  .b-syn .bucket-header { background: #ede9fe; color: #5b21b6; }
+
+  .bucket-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .bucket-item {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .bucket-item.correct {
+    background: var(--soft-green);
+    border-color: var(--success-green);
+    color: #065f46;
+  }
+
+  .bucket-item.wrong {
+    background: var(--soft-red);
+    border-color: var(--danger-red);
+    color: #991b1b;
+  }
+
+  /* Multiple Choice (Câu 5 - 8) */
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .mcq-options {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mcq-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f0fdfa;
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.96rem;
+    transition: all 0.18s;
+  }
+
+  .mcq-option:hover {
+    background: #ccfbf1;
+    transform: translateY(-1px);
+  }
+
+  .mcq-option.selected {
+    background: #0d9488;
+    border-color: #0f766e;
+    color: #ffffff;
+  }
+
+  .mcq-option.correct {
+    background: var(--soft-green) !important;
+    border-color: var(--success-green) !important;
+    color: #065f46 !important;
+  }
+
+  .mcq-option.wrong {
+    background: var(--soft-red) !important;
+    border-color: var(--danger-red) !important;
+    color: #991b1b !important;
+  }
+
+  .opt-letter {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f766e;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Explanation Box */
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #fefce8;
+    border-left: 4px solid #eab308;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    color: #713f12;
+  }
+
+  .explanation.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Submit & Result Area */
+  .submit-area {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #0d9488, #ec4899);
+    color: white;
+    border: none;
+    padding: 16px 42px;
+    border-radius: 999px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.35rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.32);
+    transition: all 0.2s;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(236, 72, 153, 0.4);
+  }
+
+  .btn-reset {
+    background: #ffffff;
+    color: var(--primary-teal);
+    border: 2px solid #5eead4;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: all 0.2s;
+  }
+
+  .btn-reset:hover {
+    background: #f0fdfa;
+  }
+
+  .result-banner {
+    display: none;
+    background: linear-gradient(135deg, #ffffff, #f0fdfa);
+    border: 3px solid #14b8a6;
+    border-radius: 24px;
+    padding: 26px;
+    margin-top: 26px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .result-banner.show {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d9488, #ec4899);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-family: 'Baloo 2', cursive;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+  }
+
+  .score-num {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .score-total {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .stats-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .stat-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .stat-correct { background: var(--soft-green); color: #065f46; }
+  .stat-wrong { background: var(--soft-red); color: #991b1b; }
+  .stat-unanswered { background: #f1f5f9; color: #475569; }
+
+  /* Modal (Admin Panel) */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 24px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 3px solid #5eead4;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .close-modal {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .admin-section {
+    margin-bottom: 18px;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+  }
+
+  .admin-section h4 {
+    color: var(--primary-teal);
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .admin-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+  }
+
+  .btn-admin-action {
+    background: var(--primary-teal);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="header-actions">
+      <button class="btn-icon" onclick="toggleAudio()" id="btn-audio">🔊 Âm thanh: Bật</button>
+      <button class="btn-icon" onclick="openAdminModal()">⚙️ Giáo viên</button>
+    </div>
+    <div class="header-badge">🧪 HÓA HỌC 12 • BÀI 13: VẬT LIỆU POLYMER (MỤC IV)</div>
+    <h1 class="header-title">PHIẾU HỌC TẬP TƯƠNG TÁC: KHÁM PHÁ THẾ GIỚI CAO SU</h1>
+    <p class="header-sub">Hoàn thành 3 chặng thử thách để chinh phục 100 điểm và làm chủ kiến thức về Cao su tự nhiên &amp; Cao su tổng hợp!</p>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-bar">
+    <div class="input-group">
+      <label for="student-name">Họ và tên học sinh *</label>
+      <input type="text" id="student-name" placeholder="Nhập họ và tên của em...">
+    </div>
+    <div class="input-group">
+      <label for="student-class">Lớp *</label>
+      <select id="student-class">
+        <option value="">-- Chọn lớp --</option>
+        <option value="12A1">12A1</option>
+        <option value="12A2">12A2</option>
+        <option value="12A3">12A3</option>
+        <option value="12D3">12D3</option>
+        <option value="12D4">12D4</option>
+        <option value="Khác">Lớp khác</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label for="student-group">Tổ / Nhóm</label>
+      <input type="text" id="student-group" placeholder="VD: Nhóm 1">
+    </div>
+    <div class="timer-pill" id="timer-display">⏱️ 00:00</div>
+  </div>
+
+  <!-- PHẦN 1 -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">🌳 PHẦN 1: GIẢI MÃ BẢN CHẤT &amp; CAO SU TỰ NHIÊN</h2>
+      <span class="points-badge">25 điểm</span>
+    </div>
+
+    <!-- Câu 1 -->
+    <div class="question-block" id="q1-block">
+      <div class="q-title">
+        <span class="q-num">Câu 1 (10đ)</span>
+        <span>Bấm chọn các từ khóa bên dưới để điền lần lượt vào chỗ trống (bấm vào ô đã điền để hoàn tác):</span>
+      </div>
+
+      <div class="word-bank" id="word-bank">
+        <span class="word-bank-label">Từ khóa:</span>
+        <span class="word-chip" data-word="trở lại dạng ban đầu" onclick="selectWord(this)">trở lại dạng ban đầu</span>
+        <span class="word-chip" data-word="biến dạng" onclick="selectWord(this)">biến dạng</span>
+        <span class="word-chip" data-word="tính đàn hồi" onclick="selectWord(this)">tính đàn hồi</span>
+        <span class="word-chip" data-word="polymer" onclick="selectWord(this)">polymer</span>
+        <span class="word-chip" data-word="lực đó thôi tác dụng" onclick="selectWord(this)">lực đó thôi tác dụng</span>
+      </div>
+
+      <div class="cloze-box">
+        Cao su là vật liệu 
+        <span class="blank-slot" data-index="0" onclick="clearBlank(0)">(1) ...</span> 
+        có 
+        <span class="blank-slot" data-index="1" onclick="clearBlank(1)">(2) ...</span>. 
+        Tính đàn hồi là tính 
+        <span class="blank-slot" data-index="2" onclick="clearBlank(2)">(3) ...</span> 
+        khi chịu lực tác dụng bên ngoài và 
+        <span class="blank-slot" data-index="3" onclick="clearBlank(3)">(4) ...</span> 
+        khi 
+        <span class="blank-slot" data-index="4" onclick="clearBlank(4)">(5) ...</span>.
+      </div>
+      <div class="explanation" id="exp-q1">
+        <strong>💡 Giải thích (SGK Hóa học 12 – KNTT, trang 61):</strong> Cao su là vật liệu <b>polymer</b> có <b>tính đàn hồi</b>. Tính đàn hồi là tính <b>biến dạng</b> khi chịu lực tác dụng bên ngoài và <b>trở lại dạng ban đầu</b> khi <b>lực đó thôi tác dụng</b>.
+      </div>
+    </div>
+
+    <!-- Câu 2 -->
+    <div class="question-block" id="q2-block">
+      <div class="q-title">
+        <span class="q-num">Câu 2 (15đ)</span>
+        <span>Xác định tính Đúng / Sai cho mỗi phát biểu sau về cấu tạo và tính chất của <strong>cao su tự nhiên</strong>:</span>
+      </div>
+
+      <div class="tf-item" id="tf-row-0">
+        <div class="tf-text"><strong>a)</strong> Cao su tự nhiên được lấy từ mủ của cây cao su (<em>Hevea brasiliensis</em>), có thành phần chính là polymer của isoprene với các liên kết đôi trong mạch đều ở dạng <em>trans</em>.</div>
+        <div class="tf-btns">
+          <button type="button" class="tf-btn" onclick="setTF(0, true, this)">Đúng</button>
+          <button type="button" class="tf-btn" onclick="setTF(0, false, this)">Sai</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf-row-1">
+        <div class="tf-text"><strong>b)</strong> Cao su tự nhiên không dẫn điện, chịu mài mòn, không thấm khí và nước; không tan trong nước và ethanol nhưng tan được trong xăng, benzene.</div>
+        <div class="tf-btns">
+          <button type="button" class="tf-btn" onclick="setTF(1, true, this)">Đúng</button>
+          <button type="button" class="tf-btn" onclick="setTF(1, false, this)">Sai</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf-row-2">
+        <div class="tf-text"><strong>c)</strong> Do trong phân tử vẫn còn các liên kết đôi C=C nên cao su tự nhiên có thể tham gia phản ứng cộng với H<sub>2</sub>, HCl, Cl<sub>2</sub>,...</div>
+        <div class="tf-btns">
+          <button type="button" class="tf-btn" onclick="setTF(2, true, this)">Đúng</button>
+          <button type="button" class="tf-btn" onclick="setTF(2, false, this)">Sai</button>
+        </div>
+      </div>
+
+      <div class="tf-item" id="tf-row-3">
+        <div class="tf-text"><strong>d)</strong> Khi lưu hóa cao su bằng lưu huỳnh, các mạch polymer được nối với nhau bởi các cầu nối disulfide (–S–S–) tạo mạng lưới không gian giúp cao su bền chắc, đàn hồi và chịu nhiệt tốt hơn.</div>
+        <div class="tf-btns">
+          <button type="button" class="tf-btn" onclick="setTF(3, true, this)">Đúng</button>
+          <button type="button" class="tf-btn" onclick="setTF(3, false, this)">Sai</button>
+        </div>
+      </div>
+
+      <div class="explanation" id="exp-q2">
+        <strong>💡 Giải thích chi tiết Câu 2:</strong><br>
+        • <b>a) Sai:</b> Các liên kết đôi trong mạch cao su tự nhiên đều ở dạng <b>cis</b> (polyisoprene dạng <i>cis</i>).<br>
+        • <b>b) Đúng:</b> Đây là các tính chất vật lí đặc trưng của cao su tự nhiên.<br>
+        • <b>c) Đúng:</b> Mỗi mắt xích isoprene còn 1 liên kết đôi C=C nên cao su tự nhiên tham gia được phản ứng cộng.<br>
+        • <b>d) Đúng:</b> Quá trình lưu hóa tạo cầu nối –S–S– giúp tăng mạch polymer thành mạng lưới không gian, cải thiện vượt trội tính chất cơ lí của cao su.
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2 -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">⚗️ PHẦN 2: PHÒNG THÍ NGHIỆM TỔNG HỢP CAO SU NHÂN TẠO</h2>
+      <span class="points-badge">35 điểm</span>
+    </div>
+
+    <!-- Câu 3 -->
+    <div class="question-block" id="q3-block">
+      <div class="q-title">
+        <span class="q-num">Câu 3 (20đ)</span>
+        <span>Ghép nối thông tin: Chọn Monomer điều chế kèm công thức (Cột B) và Phương pháp / Đặc điểm tổng hợp (Cột C) tương ứng với mỗi loại cao su ở Cột A:</span>
+      </div>
+
+      <table class="match-table">
+        <thead>
+          <tr>
+            <th>Cột A: Tên cao su tổng hợp</th>
+            <th>Cột B: Monomer điều chế (kèm công thức)</th>
+            <th>Cột C: Phương pháp / Đặc điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="match-row">
+            <td>1. Cao su buna</td>
+            <td>
+              <select class="match-select" id="m-b-1">
+                <option value="">-- Chọn monomer &amp; công thức --</option>
+                <option value="a">a. Buta-1,3-diene (CH₂=CH–CH=CH₂) và styrene (C₆H₅CH=CH₂)</option>
+                <option value="b">b. Chloroprene (CH₂=C(Cl)–CH=CH₂)</option>
+                <option value="c">c. Buta-1,3-diene (CH₂=CH–CH=CH₂)</option>
+                <option value="d">d. Buta-1,3-diene (CH₂=CH–CH=CH₂) và acrylonitrile (CH₂=CH–CN)</option>
+              </select>
+            </td>
+            <td>
+              <select class="match-select" id="m-c-1">
+                <option value="">-- Chọn đặc điểm tổng hợp --</option>
+                <option value="W">W. Trùng hợp dẫn xuất chứa chlorine của diene liên hợp</option>
+                <option value="X">X. Trùng hợp có mặt xúc tác sodium (Na), t°, p</option>
+                <option value="Y">Y. Đồng trùng hợp tạo cao su có tính chống dầu mỡ tốt</option>
+                <option value="Z">Z. Đồng trùng hợp tạo cao su phổ biến nhất (SBR)</option>
+              </select>
+            </td>
+          </tr>
+          <tr class="match-row">
+            <td>2. Cao su buna-S</td>
+            <td>
+              <select class="match-select" id="m-b-2">
+                <option value="">-- Chọn monomer &amp; công thức --</option>
+                <option value="a">a. Buta-1,3-diene (CH₂=CH–CH=CH₂) và styrene (C₆H₅CH=CH₂)</option>
+                <option value="b">b. Chloroprene (CH₂=C(Cl)–CH=CH₂)</option>
+                <option value="c">c. Buta-1,3-diene (CH₂=CH–CH=CH₂)</option>
+                <option value="d">d. Buta-1,3-diene (CH₂=CH–CH=CH₂) và acrylonitrile (CH₂=CH–CN)</option>
+              </select>
+            </td>
+            <td>
+              <select class="match-select" id="m-c-2">
+                <option value="">-- Chọn đặc điểm tổng hợp --</option>
+                <option value="W">W. Trùng hợp dẫn xuất chứa chlorine của diene liên hợp</option>
+                <option value="X">X. Trùng hợp có mặt xúc tác sodium (Na), t°, p</option>
+                <option value="Y">Y. Đồng trùng hợp tạo cao su có tính chống dầu mỡ tốt</option>
+                <option value="Z">Z. Đồng trùng hợp tạo cao su phổ biến nhất (SBR)</option>
+              </select>
+            </td>
+          </tr>
+          <tr class="match-row">
+            <td>3. Cao su buna-N</td>
+            <td>
+              <select class="match-select" id="m-b-3">
+                <option value="">-- Chọn monomer &amp; công thức --</option>
+                <option value="a">a. Buta-1,3-diene (CH₂=CH–CH=CH₂) và styrene (C₆H₅CH=CH₂)</option>
+                <option value="b">b. Chloroprene (CH₂=C(Cl)–CH=CH₂)</option>
+                <option value="c">c. Buta-1,3-diene (CH₂=CH–CH=CH₂)</option>
+                <option value="d">d. Buta-1,3-diene (CH₂=CH–CH=CH₂) và acrylonitrile (CH₂=CH–CN)</option>
+              </select>
+            </td>
+            <td>
+              <select class="match-select" id="m-c-3">
+                <option value="">-- Chọn đặc điểm tổng hợp --</option>
+                <option value="W">W. Trùng hợp dẫn xuất chứa chlorine của diene liên hợp</option>
+                <option value="X">X. Trùng hợp có mặt xúc tác sodium (Na), t°, p</option>
+                <option value="Y">Y. Đồng trùng hợp tạo cao su có tính chống dầu mỡ tốt</option>
+                <option value="Z">Z. Đồng trùng hợp tạo cao su phổ biến nhất (SBR)</option>
+              </select>
+            </td>
+          </tr>
+          <tr class="match-row">
+            <td>4. Cao su chloroprene</td>
+            <td>
+              <select class="match-select" id="m-b-4">
+                <option value="">-- Chọn monomer &amp; công thức --</option>
+                <option value="a">a. Buta-1,3-diene (CH₂=CH–CH=CH₂) và styrene (C₆H₅CH=CH₂)</option>
+                <option value="b">b. Chloroprene (CH₂=C(Cl)–CH=CH₂)</option>
+                <option value="c">c. Buta-1,3-diene (CH₂=CH–CH=CH₂)</option>
+                <option value="d">d. Buta-1,3-diene (CH₂=CH–CH=CH₂) và acrylonitrile (CH₂=CH–CN)</option>
+              </select>
+            </td>
+            <td>
+              <select class="match-select" id="m-c-4">
+                <option value="">-- Chọn đặc điểm tổng hợp --</option>
+                <option value="W">W. Trùng hợp dẫn xuất chứa chlorine của diene liên hợp</option>
+                <option value="X">X. Trùng hợp có mặt xúc tác sodium (Na), t°, p</option>
+                <option value="Y">Y. Đồng trùng hợp tạo cao su có tính chống dầu mỡ tốt</option>
+                <option value="Z">Z. Đồng trùng hợp tạo cao su phổ biến nhất (SBR)</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="explanation" id="exp-q3">
+        <strong>💡 Đáp án chuẩn Câu 3:</strong><br>
+        • <b>1 – c – X:</b> Cao su buna điều chế bằng phản ứng <i>trùng hợp buta-1,3-diene (CH<sub>2</sub>=CH–CH=CH<sub>2</sub>) có mặt xúc tác Na, t°, p</i>.<br>
+        • <b>2 – a – Z:</b> Cao su buna-S (SBR) điều chế bằng phản ứng <i>đồng trùng hợp buta-1,3-diene (CH<sub>2</sub>=CH–CH=CH<sub>2</sub>) và styrene (C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>)</i> – là cao su tổng hợp phổ biến nhất hiện nay.<br>
+        • <b>3 – d – Y:</b> Cao su buna-N điều chế bằng phản ứng <i>đồng trùng hợp buta-1,3-diene (CH<sub>2</sub>=CH–CH=CH<sub>2</sub>) và acrylonitrile (CH<sub>2</sub>=CH–CN)</i> – có tính chống dầu mỡ tốt (dùng làm găng tay nitrile).<br>
+        • <b>4 – b – W:</b> Cao su chloroprene điều chế bằng phản ứng <i>trùng hợp chloroprene (CH<sub>2</sub>=C(Cl)–CH=CH<sub>2</sub>)</i>.
+      </div>
+    </div>
+
+    <!-- Câu 4 -->
+    <div class="question-block" id="q4-block">
+      <div class="q-title">
+        <span class="q-num">Câu 4 (15đ)</span>
+        <span>Phân loại nhanh: Bấm chọn từng thẻ đặc điểm/công thức bên dưới, sau đó bấm vào giỏ nhóm tương ứng:</span>
+      </div>
+
+      <div class="rubber-pool" id="rubber-pool">
+        <span class="rubber-tag" data-id="r1" data-cat="tu_nhien" onclick="selectRubber(this)">Lấy từ mủ cây <em>Hevea brasiliensis</em></span>
+        <span class="rubber-tag" data-id="r2" data-cat="tong_hop" onclick="selectRubber(this)">Điều chế bằng phản ứng trùng hợp</span>
+        <span class="rubber-tag" data-id="r3" data-cat="tu_nhien" onclick="selectRubber(this)">Mắt xích isoprene cấu hình <em>cis</em> hoàn toàn</span>
+        <span class="rubber-tag" data-id="r4" data-cat="tong_hop" onclick="selectRubber(this)">Cao su buna-S (SBR), buna-N, chloroprene</span>
+        <span class="rubber-tag" data-id="r5" data-cat="tong_hop" onclick="selectRubber(this)">Cao su isoprene nhân tạo</span>
+        <span class="rubber-tag" data-id="r6" data-cat="tu_nhien" onclick="selectRubber(this)">Polymer thiên nhiên (–CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>–)<sub>n</sub></span>
+      </div>
+
+      <div class="buckets-grid-2">
+        <div class="bucket b-nat" onclick="dropToRubberBucket('tu_nhien')">
+          <div class="bucket-header">🌿 Nhóm 1: Cao su tự nhiên</div>
+          <div class="bucket-items" id="bucket-tu_nhien"></div>
+        </div>
+        <div class="bucket b-syn" onclick="dropToRubberBucket('tong_hop')">
+          <div class="bucket-header">🧪 Nhóm 2: Cao su tổng hợp (nhân tạo)</div>
+          <div class="bucket-items" id="bucket-tong_hop"></div>
+        </div>
+      </div>
+
+      <div class="explanation" id="exp-q4">
+        <strong>💡 Giải thích:</strong><br>
+        • <b>Cao su tự nhiên:</b> Lấy từ mủ cây cao su <i>Hevea brasiliensis</i>, là polymer thiên nhiên của isoprene có cấu hình <i>cis</i> hoàn toàn.<br>
+        • <b>Cao su tổng hợp:</b> Được điều chế từ phản ứng trùng hợp/đồng trùng hợp hóa học gồm cao su buna, buna-S, buna-N, cao su isoprene (nhân tạo) và cao su chloroprene.
+      </div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3 -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">🚗 PHẦN 3: ỨNG DỤNG THỰC TIỄN &amp; VẬN DỤNG HÓA HỌC</h2>
+      <span class="points-badge">40 điểm</span>
+    </div>
+
+    <!-- Câu 5 -->
+    <div class="question-block" id="q5-block">
+      <div class="q-title">
+        <span class="q-num">Câu 5 (10đ)</span>
+        <span>Trong ngành công nghiệp sản xuất lốp ô tô hiện nay, loại cao su tổng hợp nào được sử dụng phổ biến nhất (chiếm khoảng hai phần ba sản lượng để sản xuất lốp xe, tổng hợp từ buta-1,3-diene và styrene theo tỉ lệ khoảng 3 : 1)?</span>
+      </div>
+      <div class="mcq-options" data-q="5">
+        <div class="mcq-option" data-val="A" onclick="selectMCQ(5, 'A', this)"><span class="opt-letter">A</span> Cao su buna-N.</div>
+        <div class="mcq-option" data-val="B" onclick="selectMCQ(5, 'B', this)"><span class="opt-letter">B</span> Cao su buna-S (SBR).</div>
+        <div class="mcq-option" data-val="C" onclick="selectMCQ(5, 'C', this)"><span class="opt-letter">C</span> Cao su chloroprene.</div>
+        <div class="mcq-option" data-val="D" onclick="selectMCQ(5, 'D', this)"><span class="opt-letter">D</span> Cao su isoprene.</div>
+      </div>
+      <div class="explanation" id="exp-q5">
+        <strong>💡 Giải thích (Mục Em có biết – SGK trang 62):</strong> Cao su buna-S (SBR) được tổng hợp bằng phản ứng trùng hợp styrene với buta-1,3-diene (tỉ lệ khoảng 1 : 3), là cao su tổng hợp phổ biến nhất hiện nay với khoảng 2/3 sản lượng dùng để sản xuất lốp xe.
+      </div>
+    </div>
+
+    <!-- Câu 6 -->
+    <div class="question-block" id="q6-block">
+      <div class="q-title">
+        <span class="q-num">Câu 6 (10đ)</span>
+        <span>Găng tay y tế chuyên dụng (găng tay nitrile) và các ống dẫn dầu, gioăng làm kín trong động cơ ô tô thường được chế tạo từ <strong>cao su buna-N</strong>. Phản ứng điều chế cao su buna-N là phản ứng đồng trùng hợp giữa buta-1,3-diene với monomer nào sau đây?</span>
+      </div>
+      <div class="mcq-options" data-q="6">
+        <div class="mcq-option" data-val="A" onclick="selectMCQ(6, 'A', this)"><span class="opt-letter">A</span> <span>Styrene (C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>).</span></div>
+        <div class="mcq-option" data-val="B" onclick="selectMCQ(6, 'B', this)"><span class="opt-letter">B</span> <span>Isoprene (CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub>).</span></div>
+        <div class="mcq-option" data-val="C" onclick="selectMCQ(6, 'C', this)"><span class="opt-letter">C</span> <span>Acrylonitrile (CH<sub>2</sub>=CH–CN).</span></div>
+        <div class="mcq-option" data-val="D" onclick="selectMCQ(6, 'D', this)"><span class="opt-letter">D</span> <span>Chloroprene (CH<sub>2</sub>=C(Cl)–CH=CH<sub>2</sub>).</span></div>
+      </div>
+      <div class="explanation" id="exp-q6">
+        <strong>💡 Giải thích:</strong> Trùng hợp buta-1,3-diene (CH<sub>2</sub>=CH–CH=CH<sub>2</sub>) với acrylonitrile (CH<sub>2</sub>=CH–CN) thu được cao su buna-N (cao su nitrile) có tính chống dầu mỡ tốt, dùng sản xuất găng tay y tế nitrile và ống dẫn dầu.
+      </div>
+    </div>
+
+    <!-- Câu 7 -->
+    <div class="question-block" id="q7-block">
+      <div class="q-title">
+        <span class="q-num">Câu 7 (10đ)</span>
+        <span>Tại sao sau khi thu hoạch mủ cao su tự nhiên hoặc trong chế biến lốp xe, người ta phải tiến hành <strong>lưu hóa cao su</strong> (đun cao su với lưu huỳnh) thay vì dùng trực tiếp cao su thô?</span>
+      </div>
+      <div class="mcq-options" data-q="7">
+        <div class="mcq-option" data-val="A" onclick="selectMCQ(7, 'A', this)"><span class="opt-letter">A</span> Để biến cao su từ dạng rắn thành dạng lỏng dễ đúc khuôn.</div>
+        <div class="mcq-option" data-val="B" onclick="selectMCQ(7, 'B', this)"><span class="opt-letter">B</span> Để tạo ra các cầu nối disulfide (–S–S–) nối các mạch polymer thành mạng lưới không gian, giúp cao su có độ đàn hồi cao hơn, chịu nhiệt và chống mài mòn vượt trội.</div>
+        <div class="mcq-option" data-val="C" onclick="selectMCQ(7, 'C', this)"><span class="opt-letter">C</span> Để cắt ngắn mạch polymer giúp cao su dễ hòa tan trong nước và ethanol.</div>
+        <div class="mcq-option" data-val="D" onclick="selectMCQ(7, 'D', this)"><span class="opt-letter">D</span> Để làm mất hoàn toàn tính đàn hồi, biến cao su thành chất dẻo nhiệt rắn.</div>
+      </div>
+      <div class="explanation" id="exp-q7">
+        <strong>💡 Giải thích:</strong> Cao su thô có mạch thẳng nên kém bền với nhiệt (dễ chảy dính khi nóng, giòn khi lạnh). Khi lưu hóa, các cầu nối disulfide (–S–S–) tạo mạng lưới không gian giúp cao su lưu hóa có độ đàn hồi, độ bền cơ học và khả năng chịu nhiệt vượt trội.
+      </div>
+    </div>
+
+    <!-- Câu 8 -->
+    <div class="question-block" id="q8-block">
+      <div class="q-title">
+        <span class="q-num">Câu 8 (10đ)</span>
+        <span>Một người thợ sửa xe vô tình làm đổ xăng lên một tấm đệm bằng <strong>cao su tự nhiên</strong> chưa lưu hóa, sau một thời gian thấy bề mặt cao su bị trương phồng, mềm nhũn và biến dạng. Nguyên nhân hóa học nào giải thích hiện tượng này?</span>
+      </div>
+      <div class="mcq-options" data-q="8">
+        <div class="mcq-option" data-val="A" onclick="selectMCQ(8, 'A', this)"><span class="opt-letter">A</span> Cao su tự nhiên không tan trong nước nhưng tan tốt trong các dung môi hữu cơ không phân cực như xăng, benzene.</div>
+        <div class="mcq-option" data-val="B" onclick="selectMCQ(8, 'B', this)"><span class="opt-letter">B</span> Xăng là acid mạnh làm thủy phân các liên kết peptide trong cao su tự nhiên.</div>
+        <div class="mcq-option" data-val="C" onclick="selectMCQ(8, 'C', this)"><span class="opt-letter">C</span> Xăng gây phản ứng lưu hóa tức thời làm đứt gãy toàn bộ mạch cao su.</div>
+        <div class="mcq-option" data-val="D" onclick="selectMCQ(8, 'D', this)"><span class="opt-letter">D</span> Cao su tự nhiên phản ứng cộng với nước trong xăng tạo thành chất lỏng.</div>
+      </div>
+      <div class="explanation" id="exp-q8">
+        <strong>💡 Giải thích (SGK trang 61 &amp; 63):</strong> Cao su tự nhiên không tan trong nước và ethanol nhưng tan trong các dung môi hữu cơ như xăng, benzene, toluene... (ứng dụng để pha chế nhựa vá săm). Vì vậy khi dính xăng, cao su bị trương phồng và hòa tan dần.
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Buttons -->
+  <div class="submit-area">
+    <button class="btn-submit" onclick="gradeWorksheet()">🚀 NỘP BÀI &amp; CHẤM ĐIỂM</button>
+    <button class="btn-reset" onclick="resetWorksheet()">🔄 Làm lại</button>
+  </div>
+
+  <!-- Result Banner -->
+  <div class="result-banner" id="result-banner">
+    <div class="score-circle">
+      <span class="score-num" id="final-score">0</span>
+      <span class="score-total">/ 100 điểm</span>
+    </div>
+    <h2 class="font-baloo" id="result-rank" style="font-size: 1.65rem; color: var(--primary-teal); margin-bottom: 6px;"></h2>
+    <p id="result-detail" style="font-weight: 700; color: var(--text-dark); margin-bottom: 8px;"></p>
+    <div class="stats-pills" id="stats-pills"></div>
+    <p id="sync-status" style="font-size: 0.92rem; font-weight: 800; color: var(--primary-blue); margin-top: 8px;"></p>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="font-baloo" style="font-size: 1.4rem; color: var(--primary-teal);">🔐 BẢNG ĐIỀU KHIỂN GIÁO VIÊN</h3>
+      <button class="close-modal" onclick="closeAdminModal()">✕</button>
+    </div>
+
+    <div id="admin-login-view">
+      <p style="margin-bottom: 10px; font-weight: 700;">Nhập mật khẩu quản trị viên (Mặc định: <code>Hoahoc12</code>):</p>
+      <input type="password" id="admin-pass-input" class="admin-input" placeholder="Nhập mật khẩu...">
+      <button class="btn-admin-action" onclick="verifyAdmin()">Đăng nhập</button>
+    </div>
+
+    <div id="admin-panel-view" style="display: none;">
+      <div class="admin-section">
+        <h4>📡 Cấu hình đồng bộ Google Sheets (Sheet ID: 1pai-m541izu5rFRbkHD2KoXpy3UaWph72bObFoYMvDE)</h4>
+        <label style="font-size: 0.85rem; font-weight: 700;">Web App URL (Google Apps Script):</label>
+        <input type="text" id="gas-url-input" class="admin-input" value="https://script.google.com/macros/s/AKfycbzn9TWy579vxdEeVicO7r5kuJkedoJJB-AiXPwPJZ9Ql_8i5pkqA-G4JM-dXwK96H98/exec">
+        <button class="btn-admin-action" onclick="saveGasUrl()">💾 Lưu cấu hình</button>
+      </div>
+
+      <div class="admin-section">
+        <h4>🔑 Đáp án nhanh &amp; Trình chiếu chữa bài</h4>
+        <button class="btn-admin-action" style="background: #10b981;" onclick="revealAllAnswers()">👁️ Hiển thị toàn bộ đáp án &amp; giải thích</button>
+      </div>
+
+      <div class="admin-section">
+        <h4>📊 Lịch sử nộp bài trên máy này</h4>
+        <div id="local-history" style="font-size: 0.88rem; max-height: 160px; overflow-y: auto;">Chưa có dữ liệu nộp bài.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzn9TWy579vxdEeVicO7r5kuJkedoJJB-AiXPwPJZ9Ql_8i5pkqA-G4JM-dXwK96H98/exec";
+
+  // --- STATE & TIMER ---
+  let secondsElapsed = 0;
+  let timerInterval = setInterval(() => {
+    secondsElapsed++;
+    const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const secs = String(secondsElapsed % 60).padStart(2, '0');
+    document.getElementById('timer-display').textContent = `⏱️ ${mins}:${secs}`;
+  }, 1000);
+
+  let isSubmitted = false;
+
+  // --- WEB AUDIO SOUND EFFECTS ---
+  let audioCtx = null;
+  let audioEnabled = true;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, type = 'sine', duration = 0.15, vol = 0.08) {
+    if (!audioEnabled) return;
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playClickSound() { playTone(523.25, 'sine', 0.1, 0.06); }
+  function playSuccessSound() {
+    playTone(523.25, 'triangle', 0.15, 0.1);
+    setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.1), 110);
+    setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.12), 220);
+    setTimeout(() => playTone(1046.5, 'triangle', 0.4, 0.14), 340);
+  }
+
+  function toggleAudio() {
+    audioEnabled = !audioEnabled;
+    document.getElementById('btn-audio').textContent = audioEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+    if (audioEnabled) playClickSound();
+  }
+
+  // --- CÂU 1: CLOZE TEST ---
+  const blanksState = [null, null, null, null, null];
+  const blanksAns = ['polymer', 'tính đàn hồi', 'biến dạng', 'trở lại dạng ban đầu', 'lực đó thôi tác dụng'];
+
+  function selectWord(chipEl) {
+    if (isSubmitted || chipEl.classList.contains('used')) return;
+    playClickSound();
+    const emptyIdx = blanksState.indexOf(null);
+    if (emptyIdx === -1) return;
+
+    const word = chipEl.getAttribute('data-word');
+    blanksState[emptyIdx] = word;
+    chipEl.classList.add('used');
+
+    const slot = document.querySelector(`.blank-slot[data-index="${emptyIdx}"]`);
+    slot.textContent = word;
+    slot.classList.add('filled');
+  }
+
+  function clearBlank(idx) {
+    if (isSubmitted || blanksState[idx] === null) return;
+    playClickSound();
+    const word = blanksState[idx];
+    blanksState[idx] = null;
+
+    const slot = document.querySelector(`.blank-slot[data-index="${idx}"]`);
+    slot.textContent = `(${idx + 1}) ...`;
+    slot.classList.remove('filled');
+
+    const chip = document.querySelector(`.word-chip[data-word="${word}"]`);
+    if (chip) chip.classList.remove('used');
+  }
+
+  // --- CÂU 2: TRUE / FALSE ---
+  const tfState = [null, null, null, null];
+  const tfAns = [false, true, true, true];
+
+  function setTF(idx, val, btnEl) {
+    if (isSubmitted) return;
+    playClickSound();
+    tfState[idx] = val;
+    const row = document.getElementById(`tf-row-${idx}`);
+    row.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active-true', 'active-false'));
+    btnEl.classList.add(val ? 'active-true' : 'active-false');
+  }
+
+  // --- CÂU 4: 2-BUCKET CATEGORIZATION ---
+  let selectedRubberEl = null;
+
+  function selectRubber(el) {
+    if (isSubmitted) return;
+    playClickSound();
+    document.querySelectorAll('.rubber-tag').forEach(t => t.classList.remove('selected'));
+    if (selectedRubberEl === el) {
+      selectedRubberEl = null;
+    } else {
+      selectedRubberEl = el;
+      el.classList.add('selected');
+    }
+  }
+
+  function dropToRubberBucket(cat) {
+    if (isSubmitted || !selectedRubberEl) return;
+    playClickSound();
+    const itemId = selectedRubberEl.getAttribute('data-id');
+    const itemHTML = selectedRubberEl.innerHTML;
+    const trueCat = selectedRubberEl.getAttribute('data-cat');
+
+    selectedRubberEl.style.display = 'none';
+    selectedRubberEl.classList.remove('selected');
+    selectedRubberEl = null;
+
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'bucket-item';
+    itemDiv.setAttribute('data-id', itemId);
+    itemDiv.setAttribute('data-true-cat', trueCat);
+    itemDiv.setAttribute('data-placed-cat', cat);
+    itemDiv.innerHTML = `<span>${itemHTML}</span> <span style="cursor:pointer; color:#94a3b8; margin-left:8px;" title="Trả lại">✕</span>`;
+    itemDiv.onclick = function(e) {
+      e.stopPropagation();
+      if (isSubmitted) return;
+      playClickSound();
+      const origTag = document.querySelector(`.rubber-tag[data-id="${itemId}"]`);
+      if (origTag) origTag.style.display = 'inline-block';
+      itemDiv.remove();
+    };
+
+    document.getElementById(`bucket-${cat}`).appendChild(itemDiv);
+  }
+
+  // --- CÂU 5-8: MCQ ---
+  const mcqState = { 5: null, 6: null, 7: null, 8: null };
+  const mcqAns = { 5: 'B', 6: 'C', 7: 'B', 8: 'A' };
+
+  function selectMCQ(qNum, val, optEl) {
+    if (isSubmitted) return;
+    playClickSound();
+    mcqState[qNum] = val;
+    const container = optEl.parentElement;
+    container.querySelectorAll('.mcq-option').forEach(o => o.classList.remove('selected'));
+    optEl.classList.add('selected');
+  }
+
+  // --- GRADING ---
+  function gradeWorksheet() {
+    const sName = document.getElementById('student-name').value.trim();
+    const sClass = document.getElementById('student-class').value;
+    if (!sName || !sClass) {
+      alert('⚠️ Em vui lòng nhập đầy đủ Họ tên và chọn Lớp trước khi nộp bài nhé!');
+      document.getElementById('student-name').focus();
+      return;
+    }
+
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    let totalScore = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+    const totalQuestions = 8;
+
+    // 1. Grade Q1 (10 pts: 2 pts each)
+    let q1Score = 0;
+    let q1Filled = 0;
+    for (let i = 0; i < 5; i++) {
+      const slot = document.querySelector(`.blank-slot[data-index="${i}"]`);
+      if (blanksState[i] !== null) q1Filled++;
+      if (blanksState[i] === blanksAns[i]) {
+        q1Score += 2;
+        slot.classList.add('correct');
+      } else {
+        slot.classList.add('wrong');
+        slot.textContent = `${blanksState[i] || '(trống)'} → ${blanksAns[i]}`;
+      }
+    }
+    totalScore += q1Score;
+    if (q1Filled === 0) unansweredCount++;
+    else if (q1Score === 10) correctCount++;
+    else wrongCount++;
+    document.getElementById('exp-q1').classList.add('show');
+
+    // 2. Grade Q2 (15 pts: 4 items)
+    let q2CorrectItems = 0;
+    let q2AnsweredItems = 0;
+    for (let i = 0; i < 4; i++) {
+      const row = document.getElementById(`tf-row-${i}`);
+      if (tfState[i] !== null) q2AnsweredItems++;
+      if (tfState[i] === tfAns[i]) {
+        q2CorrectItems++;
+        row.classList.add('correct');
+      } else {
+        row.classList.add('wrong');
+      }
+    }
+    const q2Score = Math.round((q2CorrectItems / 4) * 15 * 10) / 10;
+    totalScore += q2Score;
+    if (q2AnsweredItems === 0) unansweredCount++;
+    else if (q2CorrectItems === 4) correctCount++;
+    else wrongCount++;
+    document.getElementById('exp-q2').classList.add('show');
+
+    // 3. Grade Q3 (20 pts: 4 rows, each row 5 pts)
+    const q3AnsB = { 1: 'c', 2: 'a', 3: 'd', 4: 'b' };
+    const q3AnsC = { 1: 'X', 2: 'Z', 3: 'Y', 4: 'W' };
+    let q3Score = 0;
+    let q3AnsweredFields = 0;
+    for (let r = 1; r <= 4; r++) {
+      const selB = document.getElementById(`m-b-${r}`);
+      const selC = document.getElementById(`m-c-${r}`);
+      if (selB.value !== "") q3AnsweredFields++;
+      if (selC.value !== "") q3AnsweredFields++;
+
+      if (selB.value === q3AnsB[r]) {
+        q3Score += 2.5;
+        selB.classList.add('correct');
+      } else {
+        selB.classList.add('wrong');
+      }
+      if (selC.value === q3AnsC[r]) {
+        q3Score += 2.5;
+        selC.classList.add('correct');
+      } else {
+        selC.classList.add('wrong');
+      }
+      selB.disabled = true;
+      selC.disabled = true;
+    }
+    totalScore += q3Score;
+    if (q3AnsweredFields === 0) unansweredCount++;
+    else if (q3Score === 20) correctCount++;
+    else wrongCount++;
+    document.getElementById('exp-q3').classList.add('show');
+
+    // 4. Grade Q4 (15 pts: 6 items)
+    let q4CorrectItems = 0;
+    const placedItems = document.querySelectorAll('.bucket-item');
+    placedItems.forEach(item => {
+      const trueCat = item.getAttribute('data-true-cat');
+      const placedCat = item.getAttribute('data-placed-cat');
+      if (trueCat === placedCat) {
+        q4CorrectItems++;
+        item.classList.add('correct');
+      } else {
+        item.classList.add('wrong');
+      }
+    });
+    const q4Score = Math.round((q4CorrectItems / 6) * 15 * 10) / 10;
+    totalScore += q4Score;
+    if (placedItems.length === 0) unansweredCount++;
+    else if (q4CorrectItems === 6) correctCount++;
+    else wrongCount++;
+    document.getElementById('exp-q4').classList.add('show');
+
+    // 5. Grade Q5-8 (40 pts: 10 pts each)
+    let mcqScore = 0;
+    [5, 6, 7, 8].forEach(qNum => {
+      const chosen = mcqState[qNum];
+      const right = mcqAns[qNum];
+      const opts = document.querySelectorAll(`.mcq-options[data-q="${qNum}"] .mcq-option`);
+      opts.forEach(o => {
+        const v = o.getAttribute('data-val');
+        if (v === right) o.classList.add('correct');
+        else if (v === chosen && chosen !== right) o.classList.add('wrong');
+      });
+      if (chosen === null) {
+        unansweredCount++;
+      } else if (chosen === right) {
+        mcqScore += 10;
+        correctCount++;
+      } else {
+        wrongCount++;
+      }
+      document.getElementById(`exp-q${qNum}`).classList.add('show');
+    });
+    totalScore += mcqScore;
+    totalScore = Math.round(totalScore * 10) / 10;
+
+    // Display Result
+    document.getElementById('final-score').textContent = totalScore;
+    let rankText = '';
+    if (totalScore >= 90) {
+      rankText = '🏆 XUẤT SẮC! CHUYÊN GIA VẬT LIỆU CAO SU!';
+      launchConfetti();
+      playSuccessSound();
+    } else if (totalScore >= 75) {
+      rankText = '🌟 GIỎI LẮM! EM NẮM BÀI RẤT CHẮC!';
+      launchConfetti();
+      playSuccessSound();
+    } else if (totalScore >= 50) {
+      rankText = '👍 ĐẠT YÊU CẦU! XEM LẠI PHẦN GIẢI THÍCH ĐỂ ĐẠT 100Đ NHÉ!';
+    } else {
+      rankText = '💪 CỐ GẮNG LÊN! HÃY ĐỌC KỸ LỜI GIẢI VÀ THỬ LẠI NÀO!';
+    }
+
+    const durationStr = document.getElementById('timer-display').textContent.replace('⏱️ ', '');
+    document.getElementById('result-rank').textContent = rankText;
+    document.getElementById('result-detail').textContent =
+      `Học sinh: ${sName} • Lớp: ${sClass} • Thời gian làm bài: ${durationStr}`;
+
+    document.getElementById('stats-pills').innerHTML = `
+      <span class="stat-pill stat-correct">✅ Đúng trọn vẹn: ${correctCount}/${totalQuestions} câu</span>
+      <span class="stat-pill stat-wrong">❌ Chưa chính xác: ${wrongCount}/${totalQuestions} câu</span>
+      <span class="stat-pill stat-unanswered">⚪ Chưa làm: ${unansweredCount}/${totalQuestions} câu</span>
+    `;
+
+    const banner = document.getElementById('result-banner');
+    banner.classList.add('show');
+    banner.scrollIntoView({ behavior: 'smooth' });
+
+    // Save locally & sync to Google Sheets (Columns A -> H)
+    saveAndSyncResult({
+      name: sName,
+      className: sClass,
+      score: totalScore,
+      correctCount: correctCount,
+      wrongCount: wrongCount,
+      unansweredCount: unansweredCount,
+      totalQuestions: totalQuestions,
+      duration: durationStr
+    });
+  }
+
+  function resetWorksheet() {
+    if (!confirm('Em có chắc muốn xóa bài làm hiện tại để làm lại từ đầu không?')) return;
+    location.reload();
+  }
+
+  // --- SYNC TO GOOGLE SHEETS ---
+  function saveAndSyncResult(payload) {
+    const nowStr = new Date().toLocaleString('vi-VN');
+    const record = {
+      name: payload.name,
+      className: payload.className,
+      score: payload.score,
+      correctCount: payload.correctCount,
+      wrongCount: payload.wrongCount,
+      unansweredCount: payload.unansweredCount,
+      totalQuestions: payload.totalQuestions,
+      time: `${payload.duration} (${nowStr})`
+    };
+
+    const history = JSON.parse(localStorage.getItem('pht_cao_su_history') || '[]');
+    history.unshift(record);
+    localStorage.setItem('pht_cao_su_history', JSON.stringify(history));
+
+    const gasUrl = localStorage.getItem('pht_gas_url_caosu_v4') || DEFAULT_GAS_URL;
+
+    const syncEl = document.getElementById('sync-status');
+    syncEl.textContent = '⏳ Đang gửi kết quả lên Google Sheets của cô...';
+
+    fetch(gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(record)
+    })
+    .then(() => {
+      syncEl.textContent = '✅ Đã ghi nhận kết quả thành công lên Google Sheet của cô!';
+      syncEl.style.color = '#059669';
+    })
+    .catch(() => {
+      syncEl.textContent = '⚠️ Đã lưu kết quả trên máy (chưa kết nối được máy chủ).';
+      syncEl.style.color = '#d97706';
+    });
+  }
+
+  // --- ADMIN PANEL ---
+  function openAdminModal() {
+    document.getElementById('admin-modal').classList.add('show');
+  }
+
+  function closeAdminModal() {
+    document.getElementById('admin-modal').classList.remove('show');
+  }
+
+  function verifyAdmin() {
+    const pass = document.getElementById('admin-pass-input').value;
+    if (pass === 'Hoahoc12' || pass === '1230') {
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-panel-view').style.display = 'block';
+      const savedUrl = localStorage.getItem('pht_gas_url_caosu_v4');
+      if (savedUrl) document.getElementById('gas-url-input').value = savedUrl;
+      renderLocalHistory();
+    } else {
+      alert('❌ Mật khẩu không chính xác!');
+    }
+  }
+
+  function saveGasUrl() {
+    const url = document.getElementById('gas-url-input').value.trim();
+    localStorage.setItem('pht_gas_url_caosu_v4', url);
+    alert('✅ Đã lưu đường dẫn Google Apps Script thành công!');
+  }
+
+  function revealAllAnswers() {
+    document.querySelectorAll('.explanation').forEach(e => e.classList.add('show'));
+    closeAdminModal();
+  }
+
+  function renderLocalHistory() {
+    const history = JSON.parse(localStorage.getItem('pht_cao_su_history') || '[]');
+    const container = document.getElementById('local-history');
+    if (history.length === 0) return;
+    container.innerHTML = history.map((h, i) =>
+      `<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;">
+        <strong>#${i + 1} ${h.name} (${h.className})</strong>: <span style="color:#ec4899; font-weight:800;">${h.score}/100đ</span> | Đúng: ${h.correctCount}/${h.totalQuestions} | <small>${h.time}</small>
+      </div>`
+    ).join('');
+  }
+
+  // --- CONFETTI EFFECT ---
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = [];
+    const colors = ['#0d9488', '#ec4899', '#38bdf8', '#f59e0b', '#10b981'];
+    for (let i = 0; i < 120; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3 + 2,
+        vx: Math.random() * 2 - 1,
+        angle: Math.random() * 360
+      });
+    }
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.angle += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 180) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
